@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>面包板模拟器 · 电子兴趣班</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">⚡</span>
+    <div>
+      <h1>面包板模拟器</h1>
+      <p>拖入元件 → 插好引脚 → 自动计算连通关系、电压与电流</p>
+    </div>
+  </div>
+  <div class="toolbar">
+    <label class="switch-lbl"><input type="checkbox" id="railSplitChk"> 电源轨中间断开</label>
+    <label class="switch-lbl"><input type="checkbox" id="labelChk" checked> 显示电压标注</label>
+    <button id="demoBtn" class="btn">载入示例电路</button>
+    <button id="clearBtn" class="btn btn-danger">清空</button>
+  </div>
+</header>
+
+<main class="layout">
+  <!-- 左侧：面包板 -->
+  <section class="board-pane">
+    <div id="warningBar" class="warning-bar" hidden></div>
+    <div id="boardWrap">
+      <div id="board">
+        <div id="stripLayer"></div>
+        <div id="holeLayer"></div>
+        <div id="channelLayer"></div>
+        <svg id="compSvg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="dragGhost" hidden></div>
+      </div>
+    </div>
+    <div id="probeReadout" class="probe">将鼠标移到任意孔位，可查看该孔所在网络的电压</div>
+  </section>
+
+  <!-- 右侧：元件库 + 属性 + 测量表 -->
+  <aside class="sidebar">
+    <h2 class="side-title">元件库<span class="hint">拖到面包板上，或点击后再点孔位</span></h2>
+    <div id="palette" class="palette"></div>
+
+    <section id="editor" class="editor" hidden>
+      <h2 class="side-title">属性编辑</h2>
+      <div id="editorBody"></div>
+      <div class="editor-actions">
+        <button id="rotateBtn" class="btn">旋转 (R)</button>
+        <button id="deleteBtn" class="btn btn-danger">删除 (Del)</button>
+      </div>
+    </section>
+
+    <h2 class="side-title">测量结果</h2>
+    <div class="table-wrap">
+      <table id="measureTable">
+        <thead>
+          <tr><th>编号</th><th>规格</th><th>端电压(V)</th><th>电流(mA)</th><th>状态</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note">电流正方向：从元件①号引脚流向②号引脚；导线与闭合触点按 0.05Ω 等效电阻参与计算。</p>
+  </aside>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
